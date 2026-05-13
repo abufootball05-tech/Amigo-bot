@@ -59,47 +59,102 @@ Amigo/
 
 ## 🚀 Орнотуу жана иштетүү / Установка и запуск
 
-### 1. Репозиторийди клондоо
+### ⚡ Быстрый старт (1 команда)
 
 ```bash
+git clone https://github.com/abufootball05-tech/Amigo-bot.git && cd Amigo-bot && bash deploy.sh
+```
+
+После этого:
+1. Заполни `.env` своими ключами: `nano .env`
+2. Загрузи `serviceAccountKey.json` (из Firebase Console) в папку проекта
+3. Запусти бота: `bash run.sh`
+
+### 📋 Ручная установка (по шагам)
+
+```bash
+# 1. Клонируем
 git clone https://github.com/abufootball05-tech/Amigo-bot.git
 cd Amigo-bot
-```
 
-### 2. Виртуалдык чөйрө түзүү
+# 2. Виртуальное окружение
+python3 -m venv venv
+source venv/bin/activate   # Linux/Mac
+# venv\Scripts\activate    # Windows
 
-```bash
-python -m venv venv
-# Windows:
-venv\Scripts\activate
-# Linux/Mac:
-source venv/bin/activate
-```
-
-### 3. Көз карандылыктарды орнотуу
-
-```bash
+# 3. Зависимости
 pip install -r requirements.txt
-```
 
-### 4. Конфигурация
+# 4. Конфигурация — создай .env (см. .env.example)
+cp .env.example .env
+nano .env
 
-`.env` файлын түзүңүз (репозиторийде жок — коопсуздук үчүн):
+# 5. Загрузи serviceAccountKey.json (Firebase Console → Service accounts)
 
-```env
-BOT_TOKEN=your_telegram_bot_token_from_botfather
-GEMINI_API_KEY=your_google_gemini_api_key
-FIREBASE_PROJECT_ID=your_firebase_project_id
-FIREBASE_CREDENTIALS_PATH=serviceAccountKey.json
-```
-
-Жана Firebase'ден `serviceAccountKey.json` файлын алып, долбоордун тамырына коюңуз.
-
-### 5. Ботту иштетүү
-
-```bash
+# 6. Запуск
 python main.py
 ```
+
+### 🔑 Где взять ключи
+
+| Ключ | Где получить |
+|------|--------------|
+| `BOT_TOKEN` | [@BotFather](https://t.me/BotFather) в Telegram |
+| `GEMINI_API_KEY` | [Google AI Studio](https://aistudio.google.com/app/apikey) |
+| `serviceAccountKey.json` | Firebase Console → Project Settings → Service accounts → Generate new private key |
+| `FIREBASE_PROJECT_ID` | Firebase Console → Project Settings → Project ID |
+
+---
+
+## ☁️ Деплой на PythonAnywhere
+
+### Один шаг — открой Bash-консоль на PythonAnywhere:
+
+```bash
+git clone https://github.com/abufootball05-tech/Amigo-bot.git && cd Amigo-bot && bash deploy.sh
+```
+
+### Затем:
+
+1. **Заполни конфигурацию:**
+   ```bash
+   nano .env
+   ```
+   Вставь свои `BOT_TOKEN` и `GEMINI_API_KEY`, сохрани (Ctrl+O, Enter, Ctrl+X).
+
+2. **Загрузи `serviceAccountKey.json`:**
+   - На PythonAnywhere открой `Files` → перейди в `~/Amigo-bot/`
+   - Нажми `Upload a file` → выбери `serviceAccountKey.json`
+
+3. **Настрой Always-on task** (нужен платный план):
+   - Зайди в `Tasks` → `Add a new task`
+   - В поле Command вставь (замени `YOURUSERNAME`):
+     ```
+     /home/YOURUSERNAME/Amigo-bot/venv/bin/python /home/YOURUSERNAME/Amigo-bot/main.py
+     ```
+   - Нажми `Create`
+
+4. **Готово!** Бот работает 24/7.
+
+### 💡 Тестовый запуск (без Always-on)
+
+В Bash-консоли PythonAnywhere:
+
+```bash
+cd ~/Amigo-bot
+bash run.sh
+```
+
+Бот будет работать, пока открыта консоль.
+
+### ⚠️ Важно для бесплатного аккаунта
+
+На бесплатном плане PythonAnywhere есть **whitelist для интернет-запросов**. Убедись, что в whitelist есть:
+- `api.telegram.org` ✅ (есть по умолчанию)
+- `generativelanguage.googleapis.com` (для Gemini)
+- `firestore.googleapis.com` (для Firebase)
+
+Если каких-то нет — нужен платный план **Hacker** ($5/мес) для свободного доступа в интернет.
 
 ---
 
